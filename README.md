@@ -87,7 +87,7 @@ Project01-SQL/
 
 ### 1. Identify the highest-paying roles
 
-[`1_Top_paying_job.sql`](Project/1_Top_paying_job.sql) filters for:
+[`1_Top_paying_job.sql`](Project01-SQL/Project/1_Top_paying_job.sql) filters for:
 
 - `job_title_short = 'Data Analyst'`
 - `job_location = 'Anywhere'`
@@ -99,25 +99,25 @@ It joins `job_postings_fact` to `company_dim`, sorts salaries from highest to lo
 
 ### 2. Find skills required by top-paying roles
 
-[`2_top_paying_job_skills.sql`](Project/2_top_paying_job_skills.sql) creates a CTE named `top_paying_jobs` containing the ten highest-paying remote Data Analyst postings. It then joins the bridge table and skill dimension to return the skills attached to those jobs.
+[`2_top_paying_job_skills.sql`](Project01-SQL/Project/2_top_paying_job_skills.sql) creates a CTE named `top_paying_jobs` containing the ten highest-paying remote Data Analyst postings. It then joins the bridge table and skill dimension to return the skills attached to those jobs.
 
 **Purpose:** determine whether premium roles consistently require a particular set of skills.
 
 ### 3. Measure overall skill demand
 
-[`3_top_demanded_skill.sql`](Project/3_top_demanded_skill.sql) joins postings to skills and counts the number of Data Analyst job postings that mention each skill. It orders the result by count and returns the five most demanded skills.
+[`3_top_demanded_skill.sql`](Project01-SQL/Project/3_top_demanded_skill.sql) joins postings to skills and counts the number of Data Analyst job postings that mention each skill. It orders the result by count and returns the five most demanded skills.
 
 **Purpose:** identify the most common skills employers seek across the Data Analyst market.
 
 ### 4. Measure average salary by skill
 
-[`4_top_paying_skills.sql`](Project/4_top_paying_skills.sql) calculates the average annual salary for Data Analyst postings that mention each skill. It excludes null salaries, rounds the averages, and returns the twenty highest-paying skills.
+[`4_top_paying_skills.sql`](Project01-SQL/Project/4_top_paying_skills.sql) calculates the average annual salary for Data Analyst postings that mention each skill. It excludes null salaries, rounds the averages, and returns the twenty highest-paying skills.
 
 **Purpose:** reveal which skills are associated with stronger compensation.
 
 ### 5. Find optimal skills
 
-[`5_optimal_skills.sql`](Project/5_optimal_skills.sql) combines demand and salary for remote Data Analyst roles with known salaries. It:
+[`5_optimal_skills.sql`](Project01-SQL/Project/5_optimal_skills.sql) combines demand and salary for remote Data Analyst roles with known salaries. It:
 
 - Counts postings for each skill
 - Calculates average salary for each skill
@@ -137,7 +137,7 @@ The top-ten salary visualization shows a wide salary range among premium Data An
 
 The key insight is that compensation is not limited to entry-level or standard analyst titles. Leadership, director, principal, and specialized analytics roles can produce substantially higher average salaries. Location flexibility also appears in several top roles, including remote and hybrid roles.
 
-![Average salary distribution for the top ten paying roles](Assets/1_top_paying_roles.png)
+![Average salary distribution for the top ten paying roles](Project01-SQL/Assets/1_top_paying_roles.png)
 
 ### Skills most common in top-paying roles
 
@@ -156,7 +156,7 @@ The visualization of top-paying role skills shows that SQL is the most frequent 
 | Bitbucket | 2 |
 | Go | 2 |
 
-![Skill frequency for top-paying roles](Assets/2_top_paying_roles_skills.png)
+![Skill frequency for top-paying roles](Project01-SQL/Assets/2_top_paying_roles_skills.png)
 
 **Interpretation:** SQL is the clearest foundational skill among the highest-paying roles. Python and Tableau provide strong additional value, while R, Snowflake, Pandas, and Excel also appear repeatedly. The mix indicates that premium roles expect both analytical reasoning and practical tooling.
 
